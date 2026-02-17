@@ -1,0 +1,219 @@
+/**
+ * Styling for User Data Fetcher Application
+ * Provides visual formatting for the user interface
+ */
+
+/* Root CSS Variables for consistent theming */
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2c3e50;
+    --background-color: #ecf0f1;
+    --card-background: #ffffff;
+    --text-color: #333333;
+    --border-color: #ddd;
+    --error-color: #e74c3c;
+    --success-color: #27ae60;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--text-color);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Container for main content */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--background-color);
+    border-radius: 10px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+}
+
+/* Header Styling */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: var(--secondary-color);
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #7f8c8d;
+    font-size: 1.1rem;
+}
+
+/* Button Container */
+.button-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Fetch Button Styling */
+.fetch-button {
+    padding: 12px 30px;
+    font-size: 1rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.fetch-button:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+}
+
+.fetch-button:active {
+    transform: translateY(0);
+}
+
+/* Loading Spinner Styling */
+.spinner {
+    border: 4px solid var(--border-color);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Error Message Styling */
+.error-message {
+    background-color: #fadbd8;
+    border: 2px solid var(--error-color);
+    color: var(--error-color);
+    padding: 15px 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+/* User Container Grid */
+.user-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Individual User Card Styling */
+.user-card {
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    border-left: 5px solid var(--primary-color);
+}
+
+.user-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+}
+
+/* User Card Header */
+.user-card-header {
+    border-bottom: 2px solid var(--background-color);
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.user-card-header h2 {
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+    word-break: break-word;
+}
+
+/* User Card Body */
+.user-card-body p {
+    margin: 10px 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.user-card-body strong {
+    color: var(--secondary-color);
+    display: inline-block;
+    min-width: 70px;
+}
+
+/* Email Link Styling */
+.user-card-body a {
+    color: var(--primary-color);
+    text-decoration: none;
+    word-break: break-word;
+}
+
+.user-card-body a:hover {
+    text-decoration: underline;
+    color: #2980b9;
+}
+
+/* Responsive Design for Mobile Devices */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .user-container {
+        grid-template-columns: 1fr;
+    }
+
+    body {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .fetch-button {
+        padding: 10px 20px;
+        font-size: 0.95rem;
+    }
+}

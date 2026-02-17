@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Data Fetcher - JSONPlaceholder API</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>User Data Fetcher</h1>
+            <p>Fetching user information from JSONPlaceholder API</p>
+        </header>
+
+        <div class="button-container">
+            <button id="fetchBtn" class="fetch-button">Fetch Users</button>
+        </div>
+
+        <div id="loadingSpinner" class="spinner hidden"></div>
+
+        <div id="errorMessage" class="error-message hidden"></div>
+
+        <div id="userContainer" class="user-container">
+            <!-- Users will be displayed here -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
